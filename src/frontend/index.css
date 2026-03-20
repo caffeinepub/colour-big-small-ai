@@ -1,0 +1,256 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Fonts ─── */
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/assets/fonts/BricolageGrotesque[opsz,wdth,wght].woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Cabinet Grotesk";
+  src: url("/assets/fonts/CabinetGrotesk-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Geist Mono";
+  src: url("/assets/fonts/GeistMono[wght].woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.75rem;
+
+    /* Casino Dark Theme */
+    --background: 0.08 0.015 30;
+    --foreground: 0.95 0.02 90;
+    --card: 0.12 0.02 30;
+    --card-foreground: 0.95 0.02 90;
+    --popover: 0.14 0.025 30;
+    --popover-foreground: 0.95 0.02 90;
+
+    /* Gold primary */
+    --primary: 0.78 0.155 72;
+    --primary-foreground: 0.08 0.015 30;
+
+    --secondary: 0.18 0.025 30;
+    --secondary-foreground: 0.95 0.02 90;
+    --muted: 0.15 0.02 30;
+    --muted-foreground: 0.60 0.02 90;
+    --accent: 0.22 0.04 30;
+    --accent-foreground: 0.95 0.02 90;
+
+    /* Red destructive */
+    --destructive: 0.62 0.22 25;
+    --destructive-foreground: 0.98 0 0;
+
+    --border: 0.25 0.03 50;
+    --input: 0.18 0.02 30;
+    --ring: 0.78 0.155 72;
+
+    /* Game colours */
+    --colour-red: 0.62 0.22 25;
+    --colour-red-glow: 0.62 0.22 25;
+    --colour-green: 0.65 0.18 150;
+    --colour-green-glow: 0.65 0.18 150;
+    --colour-violet: 0.58 0.22 300;
+    --colour-violet-glow: 0.58 0.22 300;
+    --colour-gold: 0.78 0.155 72;
+
+    /* Chart tokens */
+    --chart-1: 0.62 0.22 25;
+    --chart-2: 0.65 0.18 150;
+    --chart-3: 0.58 0.22 300;
+    --chart-4: 0.78 0.155 72;
+    --chart-5: 0.70 0.15 200;
+
+    /* Sidebar */
+    --sidebar: 0.10 0.015 30;
+    --sidebar-foreground: 0.95 0.02 90;
+    --sidebar-primary: 0.78 0.155 72;
+    --sidebar-primary-foreground: 0.08 0.015 30;
+    --sidebar-accent: 0.18 0.025 30;
+    --sidebar-accent-foreground: 0.95 0.02 90;
+    --sidebar-border: 0.25 0.03 50;
+    --sidebar-ring: 0.78 0.155 72;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Cabinet Grotesk", sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+}
+
+/* ─── Casino Atmosphere ─── */
+.casino-bg {
+  background-image: url("/assets/generated/casino-bg.dim_1920x1080.jpg");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+.casino-bg::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 80% 60% at 50% 40%,
+    oklch(0.08 0.03 30 / 0.7) 0%,
+    oklch(0.04 0.01 30 / 0.92) 100%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ─── Glow Effects ─── */
+.glow-gold {
+  box-shadow: 0 0 20px oklch(0.78 0.155 72 / 0.4), 0 0 40px oklch(0.78 0.155 72 / 0.2);
+}
+.glow-red {
+  box-shadow: 0 0 20px oklch(0.62 0.22 25 / 0.6), 0 0 40px oklch(0.62 0.22 25 / 0.3);
+}
+.glow-green {
+  box-shadow: 0 0 20px oklch(0.65 0.18 150 / 0.6), 0 0 40px oklch(0.65 0.18 150 / 0.3);
+}
+.glow-violet {
+  box-shadow: 0 0 20px oklch(0.58 0.22 300 / 0.6), 0 0 40px oklch(0.58 0.22 300 / 0.3);
+}
+
+/* ─── Dice Styles ─── */
+.dice-face {
+  background: linear-gradient(
+    145deg,
+    oklch(0.96 0.005 90) 0%,
+    oklch(0.88 0.01 90) 50%,
+    oklch(0.82 0.015 90) 100%
+  );
+  border-radius: 18px;
+  box-shadow:
+    inset -3px -3px 6px oklch(0.65 0 0),
+    inset 3px 3px 6px oklch(1 0 0 / 0.8),
+    0 8px 24px oklch(0 0 0 / 0.6),
+    0 2px 4px oklch(0 0 0 / 0.4);
+}
+
+.die-dot {
+  background: oklch(0.18 0.02 30);
+  border-radius: 50%;
+  box-shadow: inset 2px 2px 4px oklch(0 0 0 / 0.4);
+}
+
+/* ─── Chip Styles ─── */
+.chip {
+  border-radius: 50%;
+  border: 3px dashed;
+  font-family: "Geist Mono", monospace;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  user-select: none;
+}
+.chip:hover {
+  transform: translateY(-3px) scale(1.05);
+}
+.chip:active {
+  transform: translateY(0) scale(0.97);
+}
+
+/* ─── Panel styles ─── */
+.game-panel {
+  background: linear-gradient(
+    135deg,
+    oklch(0.14 0.025 30 / 0.9) 0%,
+    oklch(0.10 0.015 30 / 0.95) 100%
+  );
+  border: 1px solid oklch(0.28 0.04 60 / 0.5);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* ─── Gold border animation ─── */
+@keyframes shimmer-border {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+.gold-border {
+  border: 1px solid transparent;
+  background-clip: padding-box;
+  position: relative;
+}
+.gold-border::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: linear-gradient(
+    90deg,
+    oklch(0.78 0.155 72),
+    oklch(0.90 0.12 85),
+    oklch(0.78 0.155 72)
+  );
+  background-size: 200% 200%;
+  animation: shimmer-border 3s ease infinite;
+  z-index: -1;
+}
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: oklch(0.10 0.015 30); }
+::-webkit-scrollbar-thumb { background: oklch(0.30 0.04 60); border-radius: 2px; }
+
+/* ─── Scan line AI effect ─── */
+.ai-panel {
+  position: relative;
+  overflow: hidden;
+}
+.ai-panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    oklch(0 0 0 / 0.03) 2px,
+    oklch(0 0 0 / 0.03) 4px
+  );
+  pointer-events: none;
+}
+
+@keyframes dice-spin {
+  0% { transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg); }
+  25% { transform: rotateX(180deg) rotateY(90deg) rotateZ(45deg); }
+  50% { transform: rotateX(360deg) rotateY(180deg) rotateZ(90deg); }
+  75% { transform: rotateX(270deg) rotateY(360deg) rotateZ(135deg); }
+  100% { transform: rotateX(360deg) rotateY(360deg) rotateZ(0deg); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+@keyframes float-up {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(-60px); opacity: 0; }
+}
+
+.animate-float-up {
+  animation: float-up 1.2s ease-out forwards;
+}
